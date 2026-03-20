@@ -1,0 +1,109 @@
+.footer-futuristic {
+  border-top: 1px solid var(--glass-border);
+  padding: 6rem 0 3rem 0;
+  margin-top: auto;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(to bottom, transparent, rgba(0, 210, 255, 0.02));
+}
+
+.footer-brand {
+  font-size: 2.5rem;
+  letter-spacing: -1px;
+  color: var(--text-main);
+  line-height: 1;
+}
+
+.footer-heading {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.footer-desc {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  max-width: 400px;
+  line-height: 1.7;
+}
+
+.social-icon-glow {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  color: var(--text-main);
+  transition: all var(--transition-normal);
+}
+
+.social-icon-glow:hover {
+  background: var(--primary);
+  color: #000;
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px var(--primary-glow);
+  border-color: var(--primary);
+}
+
+.footer-link {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  transition: all var(--transition-fast);
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.footer-link:hover {
+  color: var(--primary);
+  transform: translateX(5px);
+}
+
+.contact-icon-box {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: rgba(0, 210, 255, 0.05);
+  border: 1px solid rgba(0, 210, 255, 0.1);
+  color: var(--primary);
+}
+
+.footer-contact-item {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-futuristic {
+    padding: 4rem 0 2rem 0;
+    text-align: center;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .footer-desc {
+    margin: 0 auto;
+  }
+  .flex-justify-center-mobile {
+    justify-content: center !important;
+  }
+  .footer-link:hover {
+    transform: translateY(-2px);
+  }
+}

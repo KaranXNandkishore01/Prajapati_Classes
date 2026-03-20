@@ -1,0 +1,125 @@
+/* Home.css - Enhanced Redesign */
+.home-wrapper {
+  overflow-x: hidden;
+}
+
+.home-main {
+  position: relative;
+  z-index: 1;
+  padding-top: 8rem; /* Clear fixed navbar */
+}
+
+/* Futuristic Hero Section High-End Styling */
+.hero-section {
+  min-height: calc(100vh - 8rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.hero-glass-container {
+  width: 100%;
+  padding: 6rem 3rem;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5), inset 0 2px 0 rgba(255,255,255,0.05);
+  border-radius: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-glass-container::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 40%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+  z-index: -1;
+}
+
+.hero-title {
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: 1.05;
+  letter-spacing: -2px;
+}
+
+.hero-description {
+  margin-top: 2rem;
+  font-size: 1.25rem;
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+
+.text-gradient-emerald-indigo {
+  background: linear-gradient(135deg, #34d399 0%, #a855f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Feature Grid */
+.bg-gradient-br-1 { background: linear-gradient(135deg, rgba(15,23,42,0.6) 0%, rgba(30,41,59,0.3) 100%); }
+.bg-gradient-br-2 { background: linear-gradient(135deg, rgba(15,23,42,0.6) 0%, rgba(30,41,59,0.3) 100%); }
+.bg-gradient-br-3 { background: linear-gradient(135deg, rgba(15,23,42,0.6) 0%, rgba(30,41,59,0.3) 100%); }
+
+.features-grid {
+  padding: 6rem 2rem;
+}
+
+.feature-card {
+  padding: 3.5rem !important;
+}
+
+/* Quick Access Section */
+.quick-access {
+  background: var(--primary);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.portal-preview-bg {
+  background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(30,41,59,0.95));
+}
+
+@media (max-width: 1024px) {
+  .home-main {
+    padding-top: 6rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg-decorative {
+    display: block !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: auto;
+    padding: 2rem 1.5rem;
+  }
+  .hero-glass-container {
+    padding: 4rem 1.5rem;
+    border-radius: 28px;
+  }
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+  }
+  .hero-actions .btn {
+    width: 100%;
+    padding: 1.25rem;
+  }
+  .quick-access {
+    padding: 4rem 2rem !important;
+  }
+}

@@ -1,0 +1,126 @@
+.login-card-advanced {
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 40px;
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(20px);
+}
+
+.login-card-advanced::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(0, 136, 204, 0.03), transparent 40%),
+              radial-gradient(circle at 80% 80%, rgba(0, 168, 107, 0.03), transparent 40%);
+  z-index: -1;
+}
+
+/* Role Switcher Styles */
+.role-switcher-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 3rem;
+  width: 100%;
+}
+
+.role-switcher {
+  position: relative;
+  display: flex;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 4px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 400px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.role-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: calc(50% - 4px);
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+}
+
+.role-switcher.is-headmaster .role-indicator {
+  transform: translateX(100%);
+}
+
+.role-btn {
+  flex: 1;
+  padding: 12px 0;
+  border: none;
+  background: transparent;
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.4);
+  position: relative;
+  z-index: 2;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.role-btn.active {
+  color: var(--primary);
+}
+
+.role-switcher.is-headmaster .role-btn.active {
+  color: var(--secondary);
+}
+
+.shadow-glow {
+  box-shadow: 0 0 25px var(--primary-glow);
+}
+
+/* Matrix scanning line effect - subtle for light mode */
+.login-card-advanced::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, rgba(0, 136, 204, 0.05), transparent);
+  animation: scan 8s linear infinite;
+  pointer-events: none;
+  z-index: 20;
+}
+
+@keyframes scan {
+  from { top: -100%; }
+  to { top: 100%; }
+}
+
+.form-control {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  color: white;
+  transition: all 0.4s ease;
+}
+
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.form-control:focus {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--primary);
+  box-shadow: 0 0 20px rgba(0, 242, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+  .login-card-advanced {
+    padding: 3rem 1.5rem !important;
+    border-radius: 30px;
+  }
+}
